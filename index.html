@@ -41,8 +41,6 @@
         
         .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
         
         .float-anim { animation: floatY 4s ease-in-out infinite; }
         @keyframes floatY { 0% { transform: translateY(0px); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0px); } }
@@ -52,35 +50,43 @@
             background-color: #0A0F24 !important;
             border-color: #FF6B00 !important;
             transform: translateY(-8px);
-            box-shadow: 0 15px 35px -5px rgba(10, 15, 36, 0.1);
+            box-shadow: 0 15px 35px -5px rgba(10, 15, 36, 0.1) !important;
         }
-        .interactive-card:active { transform: scale(1.05) !important; }
+        .interactive-card:active { transform: scale(0.98) !important; }
         .interactive-card:hover h3, .interactive-card:hover p, .interactive-card:hover i { color: #ffffff !important; }
 
-        img { transition: transform 0.3s ease; cursor: pointer; }
-        img:active { transform: scale(1.08) !important; }
+        /* STICKY ZOOM LOGIC */
+        .zoomable-img { 
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            cursor: pointer; 
+            z-index: 10;
+        }
+        .img-zoomed { 
+            transform: scale(1.15) !important; 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 50;
+        }
 
-        .result-box { border-radius: 20px; overflow: hidden; background: white; border: 1px solid #e5e7eb; transition: 0.4s; cursor: pointer; }
-        .result-box img { width: 100%; height: 350px; object-fit: cover; transition: 0.5s; object-position: top; }
-        .result-box:hover { border-color: #FF6B00; transform: translateY(-5px); box-shadow: 0 15px 35px -5px rgba(10, 15, 36, 0.1); }
-        .result-box:active { transform: scale(1.03); }
+        .result-box { border-radius: 20px; overflow: hidden; background: white; border: 1px solid #e5e7eb; transition: all 0.3s ease; }
+        .result-box img { width: 100%; height: 350px; object-fit: cover; object-position: top; }
+        .result-box:hover { border-color: #FF6B00; box-shadow: 0 15px 35px -5px rgba(10, 15, 36, 0.1); }
+        
+        select option { background: #0A0F24; color: #fff; }
     </style>
 </head>
 <body class="text-gray-800 antialiased pt-20">
 
-    <a href="https://wa.me/919451942425?text=Hello%20Swami%20Super-30,%20I%20want%20to%20know%20about%20admission." target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg z-50 hover:scale-110 transition-all duration-300 float-anim">
+    <a href="https://wa.me/919451942425" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg z-50 hover:scale-110 transition-all duration-300 float-anim">
         <i class="fab fa-whatsapp"></i>
     </a>
 
+    <!-- HEADER WITH SMALL LOGO -->
     <header class="fixed w-full top-0 z-50 glass-nav shadow-sm">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
           <div class="flex items-center gap-2">
-            <div class="w-9 h-9 sm:w-11 sm:h-11 bg-brandDark rounded-lg flex items-center justify-center text-white font-black text-base sm:text-xl border border-brandOrange/30 shrink-0 shadow-sm">S30</div>
-            <div class="flex flex-col">
-              <h1 class="text-[14px] sm:text-xl lg:text-2xl font-black text-brandDark tracking-tighter uppercase leading-none whitespace-nowrap">SWAMI SUPER-30</h1>
-              <p class="text-[7px] sm:text-[10px] font-bold text-cyanHighlight uppercase tracking-widest mt-0.5 whitespace-nowrap">Concept-Based Learning</p>
-            </div>
+            <img src="https://i.ibb.co/7xzKj5J4/LOGO.jpg" alt="Swami Super-30 Logo" class="h-9 sm:h-11 w-auto object-contain rounded-md">
           </div>
           <div class="flex items-center gap-2 sm:gap-3">
             <a href="tel:+919451942425" class="bg-brandDark text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-bold text-[11px] sm:text-sm hover:bg-brandOrange transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap">
@@ -94,6 +100,7 @@
       </div>
     </header>
 
+    <!-- HERO -->
     <section class="bg-gradient-to-b from-brandDark to-[#0F172A] py-28 text-center border-b-4 border-brandOrange relative">
         <div class="max-w-7xl mx-auto px-4 text-white z-10 relative">
             <div class="reveal inline-flex items-center gap-2 py-1.5 px-5 rounded-full bg-red-500/10 text-red-400 font-bold text-xs uppercase mb-8 border border-red-500/20">
@@ -108,6 +115,7 @@
         </div>
     </section>
 
+    <!-- MISSION -->
     <section class="py-24 bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -123,12 +131,13 @@
                     </div>
                 </div>
                 <div class="reveal delay-200 relative">
-                    <img id="img-newspaper" src="https://i.ibb.co/S4cBqG1h/IMG-20260505-WA0004-1.jpg" alt="Swami Super-30 Newspaper Coverage" class="rounded-[2.5rem] shadow-float border-8 border-lightBg w-full object-cover">
+                    <img id="img-newspaper" src="https://i.ibb.co/S4cBqG1h/IMG-20260505-WA0004-1.jpg" alt="Swami Super-30 Newspaper Coverage" class="rounded-[2.5rem] shadow-float border-8 border-lightBg w-full object-cover zoomable-img">
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- COURSES -->
     <section id="courses" class="py-24 bg-lightBg border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <div class="reveal mb-16">
@@ -139,25 +148,26 @@
                 <div class="interactive-card reveal bg-white p-10 rounded-3xl">
                     <i class="fa-solid fa-seedling text-4xl text-cyanHighlight mb-6"></i>
                     <h3 class="text-xl font-black text-brandDark mb-2">Foundation</h3>
-                    <p class="text-brandOrange font-bold text-xs mb-4 uppercase">Class 6th to 8th</p>
+                    <p class="text-brandOrange font-bold text-xs mb-4 uppercase">Class 6 to 8</p>
                     <p class="text-gray-500 text-sm">Strong basics for competitive excellence.</p>
                 </div>
                 <div class="interactive-card reveal delay-100 bg-white p-10 rounded-3xl border-brandOrange">
                     <i class="fa-solid fa-rocket text-4xl text-brandOrange mb-6"></i>
                     <h3 class="text-xl font-black text-brandDark mb-2">Pre-Foundation</h3>
-                    <p class="text-brandOrange font-bold text-xs mb-4 uppercase">Class 9th & 10th</p>
-                    <p class="text-gray-500 text-sm">Board preparation with early JEE/NEET focus.</p>
+                    <p class="text-brandOrange font-bold text-xs mb-4 uppercase">Class 9th to 12th</p>
+                    <p class="text-gray-500 text-sm">Board preparation with early competitive focus.</p>
                 </div>
                 <div class="interactive-card reveal delay-200 bg-white p-10 rounded-3xl">
                     <i class="fa-solid fa-user-graduate text-4xl text-purple-600 mb-6"></i>
                     <h3 class="text-xl font-black text-brandDark mb-2">Target Batch</h3>
-                    <p class="text-brandOrange font-bold text-xs mb-4 uppercase">Class 11th, 12th & Drop</p>
-                    <p class="text-gray-500 text-sm">Specialized training for IIT-JEE, NEET & NDA.</p>
+                    <p class="text-brandOrange font-bold text-xs mb-4 uppercase">IIT JEE / NEET / NDA</p>
+                    <p class="text-gray-500 text-sm">Specialized training for IIT-JEE, NEET, NDA & UPSC.</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- FACILITIES -->
     <section class="py-24 bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <div class="reveal mb-16">
@@ -192,6 +202,7 @@
         </div>
     </section>
 
+    <!-- TEACHERS (RAUSHAN SINGH NAME FIXED) -->
     <section class="py-24 bg-brandDark text-white relative">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <div class="reveal mb-20">
@@ -200,24 +211,25 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
                 <div class="reveal bg-brandCard p-10 rounded-[3rem] border border-white/5 group transition-all hover:border-brandOrange cursor-pointer">
-                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-brandOrange group-hover:scale-105 transition-transform">
-                        <img id="img-teacher-1" src="https://i.ibb.co/tw1G8RcB/IMG-20260506-140239.jpg" alt="Sarvesh Patel" class="w-full h-full object-cover">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-brandOrange">
+                        <img id="img-teacher-1" src="https://i.ibb.co/tw1G8RcB/IMG-20260506-140239.jpg" alt="Sarvesh Patel" class="w-full h-full object-cover zoomable-img">
                     </div>
                     <h3 class="text-2xl font-black mb-1">Sarvesh Patel</h3>
                     <p class="text-brandOrange font-bold text-xs uppercase tracking-widest">MD & CEO</p>
                     <p class="text-gray-400 text-[10px] mt-2 font-bold uppercase tracking-wider">BSc Math, MBA</p>
                 </div>
                 <div class="reveal delay-100 bg-brandCard p-10 rounded-[3rem] border border-white/5 group transition-all hover:border-cyanHighlight cursor-pointer">
-                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-cyanHighlight group-hover:scale-105 transition-transform">
-                        <img id="img-teacher-2" src="https://i.ibb.co/WWZdjBCC/IMG-20260506-140257.jpg" alt="Tejas Tech" class="w-full h-full object-cover">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-cyanHighlight">
+                        <img id="img-teacher-2" src="https://i.ibb.co/WWZdjBCC/IMG-20260506-140257.jpg" alt="Raushan Singh" class="w-full h-full object-cover zoomable-img">
                     </div>
-                    <h3 class="text-2xl font-black mb-1">Tejas Tech</h3>
+                    <h3 class="text-2xl font-black mb-1">Raushan Singh</h3>
+                    <!-- TEJAS TECH REMOVED AS REQUESTED -->
                     <p class="text-cyanHighlight font-bold text-xs uppercase tracking-widest">Director</p>
                     <p class="text-gray-400 text-[10px] mt-2 font-bold uppercase tracking-wider">& Senior Physics Faculty</p>
                 </div>
                 <div class="reveal delay-200 bg-brandCard p-10 rounded-[3rem] border border-white/5 group transition-all hover:border-purple-500 cursor-pointer">
-                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-purple-500 group-hover:scale-105 transition-transform">
-                        <img id="img-teacher-3" src="https://i.ibb.co/67g1YLgh/IMG-20260506-140331.jpg" alt="Math Expert" class="w-full h-full object-cover">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-purple-500">
+                        <img id="img-teacher-3" src="https://i.ibb.co/67g1YLgh/IMG-20260506-140331.jpg" alt="Vinay Giri" class="w-full h-full object-cover zoomable-img">
                     </div>
                     <h3 class="text-2xl font-black mb-1">Vinay Giri</h3>
                     <p class="text-purple-500 font-bold text-xs uppercase tracking-widest">Mathematics Expert</p>
@@ -227,6 +239,7 @@
         </div>
     </section>
 
+    <!-- RESULTS -->
     <section class="py-24 bg-white border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <div class="reveal mb-20">
@@ -235,28 +248,28 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
                 <div class="reveal result-box group">
-                    <img id="img-topper-1" src="https://i.ibb.co/jv1B5knS/IMG-20260504-WA0000.jpg" alt="Topper 1">
+                    <img id="img-topper-1" src="https://i.ibb.co/jv1B5knS/IMG-20260504-WA0000.jpg" alt="Topper 1" class="zoomable-img">
                     <div class="p-6 text-center bg-white border-t border-gray-100">
                         <h4 class="text-xl font-black text-brandDark">Aman Singh</h4>
                         <p class="text-brandOrange font-bold text-[11px] mt-2 uppercase tracking-widest">IIT-JEE SELECTED</p>
                     </div>
                 </div>
                 <div class="reveal delay-100 result-box group">
-                    <img id="img-topper-2" src="https://i.ibb.co/KxMVwbN2/IMG-20260504-WA0001.jpg" alt="Topper 2">
+                    <img id="img-topper-2" src="https://i.ibb.co/KxMVwbN2/IMG-20260504-WA0001.jpg" alt="Topper 2" class="zoomable-img">
                     <div class="p-6 text-center bg-white border-t border-gray-100">
                         <h4 class="text-xl font-black text-brandDark">Priya Patel</h4>
                         <p class="text-brandOrange font-bold text-[11px] mt-2 uppercase tracking-widest">NEET QUALIFIED</p>
                     </div>
                 </div>
                 <div class="reveal delay-200 result-box group">
-                    <img id="img-topper-3" src="https://i.ibb.co/0VDFXZFn/IMG-20260504-WA0002.jpg" alt="Topper 3">
+                    <img id="img-topper-3" src="https://i.ibb.co/0VDFXZFn/IMG-20260504-WA0002.jpg" alt="Topper 3" class="zoomable-img">
                     <div class="p-6 text-center bg-white border-t border-gray-100">
                         <h4 class="text-xl font-black text-brandDark">Rahul Verma</h4>
                         <p class="text-brandOrange font-bold text-[11px] mt-2 uppercase tracking-widest">NDA SELECTED</p>
                     </div>
                 </div>
                 <div class="reveal delay-300 result-box group">
-                    <img id="img-topper-4" src="https://i.ibb.co/zhHxdGdt/IMG-20260505-WA0000.jpg" alt="Topper 4">
+                    <img id="img-topper-4" src="https://i.ibb.co/zhHxdGdt/IMG-20260505-WA0000.jpg" alt="Topper 4" class="zoomable-img">
                     <div class="p-6 text-center bg-white border-t border-gray-100">
                         <h4 class="text-xl font-black text-brandDark">Sneha Maurya</h4>
                         <p class="text-brandOrange font-bold text-[11px] mt-2 uppercase tracking-widest">TOP SCORER</p>
@@ -266,58 +279,107 @@
         </div>
     </section>
 
+    <!-- TESTIMONIALS -->
     <section class="py-24 bg-lightBg border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <h2 class="text-3xl md:text-5xl font-black text-brandDark mb-16 reveal">Voice of Our Students</h2>
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-black text-brandDark">Voice of Our Students</h2>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="reveal bg-white p-10 rounded-3xl border border-gray-100 shadow-sm">
+                <div class="reveal bg-white p-10 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden">
                     <div class="flex gap-1 text-yellow-400 mb-4 text-lg">
                         <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
-                    <p class="text-gray-600 text-sm italic leading-relaxed">"Swami Super-30 Mohanlalganj mein ek vardan ki tarah hai. Yahan ke teachers har topic ko itni bariki se samjhate hain ki competitive exams ka darr khatam ho jata hai."</p>
-                    <div class="mt-8 flex items-center justify-center gap-4">
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Swami Super-30 Mohanlalganj mein ek vardan ki tarah hai. Yahan ke teachers har topic ko itni bariki se samjhate hain ki competitive exams ka darr khatam ho jata hai. Concept coaching aur weekly tests ne meri rank kaafi improve ki hai."</p>
+                    <div class="mt-8 flex items-center gap-4">
                         <div class="w-10 h-10 rounded-full bg-brandDark text-white flex items-center justify-center font-bold">AS</div>
                         <h4 class="font-black text-brandDark text-lg">Aryan Sharma</h4>
                     </div>
                 </div>
-                <div class="reveal delay-100 bg-white p-10 rounded-3xl border border-gray-100 shadow-sm">
+                <div class="reveal delay-100 bg-white p-10 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden">
                     <div class="flex gap-1 text-yellow-400 mb-4 text-lg">
                         <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
-                    <p class="text-gray-600 text-sm italic leading-relaxed">"Main Super-30 batch ka hissa hoon aur mujhe yahan bilkul free education mil rahi hai. Coaching ki quality Kota level ki hai."</p>
-                    <div class="mt-8 flex items-center justify-center gap-4">
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Main Super-30 batch ka hissa hoon aur mujhe yahan bilkul free education mil rahi hai. Coaching ki quality Kota level ki hai aur facilities jaise smart classes aur dedicated doubt counters mere jaise bacchon ke liye bahut bada advantage hain."</p>
+                    <div class="mt-8 flex items-center gap-4">
                         <div class="w-10 h-10 rounded-full bg-brandDark text-white flex items-center justify-center font-bold">PS</div>
                         <h4 class="font-black text-brandDark text-lg">Pooja Singh</h4>
                     </div>
                 </div>
-                <div class="reveal delay-200 bg-white p-10 rounded-3xl border border-gray-100 shadow-sm">
+                <div class="reveal delay-200 bg-white p-10 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden">
                     <div class="flex gap-1 text-yellow-400 mb-4 text-lg">
                         <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
-                    <p class="text-gray-600 text-sm italic leading-relaxed">"IIT-JEE aur NEET ke liye Lucknow mein isse behtar environment nahi mil sakta. Batch size chota hone ki wajah se har bacche par personal attention di jati hai."</p>
-                    <div class="mt-8 flex items-center justify-center gap-4">
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"IIT-JEE aur NEET ke liye Lucknow mein isse behtar environment nahi mil sakta. Batch size chota hone ki wajah se har bacche par personal attention di jati hai. Study material aur weekly tests se meri speed aur accuracy kaafi badh gayi hai."</p>
+                    <div class="mt-8 flex items-center gap-4">
                         <div class="w-10 h-10 rounded-full bg-brandDark text-white flex items-center justify-center font-bold">VM</div>
                         <h4 class="font-black text-brandDark text-lg">Vivek Maurya</h4>
+                    </div>
+                </div>
+                <div class="reveal bg-white p-10 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden">
+                    <div class="flex gap-1 text-yellow-400 mb-4 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Concept teaching methodology yahan ki sabse badi khasiyat hai. Raushan Sir aur Sarvesh Sir hamesha motivate karte rehte hain. Maine foundation classes se yahan join kiya tha aur results asardar hain."</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brandDark text-white flex items-center justify-center font-bold">MY</div>
+                        <h4 class="font-black text-brandDark text-lg">Manish Yadav</h4>
+                    </div>
+                </div>
+                <div class="reveal delay-100 bg-white p-10 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden">
+                    <div class="flex gap-1 text-yellow-400 mb-4 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Lucknow Mohanlalganj mein aisi coaching ki sakht zaroorat thi. Smart board classes aur high quality study modules se revision karna bahut easy ho jata hai. NEET aur JEE ke liye Lucknow ka best platform."</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brandDark text-white flex items-center justify-center font-bold">RV</div>
+                        <h4 class="font-black text-brandDark text-lg">Riya Verma</h4>
+                    </div>
+                </div>
+                <div class="reveal delay-200 bg-white p-10 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden">
+                    <div class="flex gap-1 text-yellow-400 mb-4 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Doubt desk support kamaal ka hai. Koi bhi sawal ho, teachers hamesha available rehte hain. Swami Super-30 ne meri competitive journey ko bahut asaan bana diya hai. Best management and faculty team."</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brandDark text-white flex items-center justify-center font-bold">SP</div>
+                        <h4 class="font-black text-brandDark text-lg">Shivam Patel</h4>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="form" class="py-24 bg-white">
-        <div class="max-w-4xl mx-auto px-4">
-            <div class="reveal bg-brandDark p-10 sm:p-16 rounded-[4rem] shadow-glow text-white border-t-8 border-brandOrange">
-                <h3 class="text-3xl sm:text-5xl font-black mb-8 text-center">Book Your Scholarship Exam</h3>
-                <form onsubmit="sendToWhatsApp(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                    <input type="text" id="wa-name" class="px-6 sm:px-8 py-5 rounded-2xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-white" placeholder="Student Name" required>
-                    <input type="tel" id="wa-phone" class="px-6 sm:px-8 py-5 rounded-2xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-white" placeholder="Mobile Number" required>
-                    <select id="wa-course" class="px-6 sm:px-8 py-5 rounded-2xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-gray-400 col-span-1 md:col-span-2 bg-brandDark">
-                        <option value="IIT-JEE / NEET Goal">IIT-JEE / NEET Goal</option>
-                        <option value="Foundation (Class 6-10)">Foundation (Class 6-10)</option>
-                        <option value="NDA / PSC Special">NDA / PSC Special</option>
-                    </select>
-                    <button type="submit" class="col-span-1 md:col-span-2 bg-brandOrange text-white font-black py-6 rounded-2xl hover:bg-orange-600 transition-all uppercase text-lg sm:text-xl shadow-lg">Send on WhatsApp</button>
-                </form>
+    <!-- FORM SECTION & MAP -->
+    <section id="form" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="reveal bg-brandDark p-8 sm:p-12 rounded-[3rem] shadow-glow text-white border-t-8 border-brandOrange">
+                    <h3 class="text-3xl sm:text-4xl font-black mb-8 text-center lg:text-left">Book Your Scholarship Exam</h3>
+                    <form onsubmit="sendToWhatsApp(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <input type="text" id="wa-name" class="px-6 py-4 rounded-xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-white w-full" placeholder="Student Name" required>
+                            <input type="tel" id="wa-phone" class="px-6 py-4 rounded-xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-white w-full" placeholder="Mobile Number" required>
+                        </div>
+                        <input type="text" id="wa-address" class="px-6 py-4 rounded-xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-white w-full" placeholder="Full Address" required>
+                        <select id="wa-course" class="px-6 py-4 rounded-xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-gray-400 w-full">
+                            <option value="Class 6 to 8">Class 6 to 8</option>
+                            <option value="Class 9th to 12th">Class 9th to 12th</option>
+                            <option value="IIT JEE / NEET">IIT JEE / NEET</option>
+                            <option value="NDA / UPSC">NDA / UPSC</option>
+                        </select>
+                        <button type="submit" class="w-full bg-brandOrange text-white font-black py-5 rounded-xl hover:bg-orange-600 transition-all uppercase text-lg shadow-lg">Send on WhatsApp</button>
+                    </form>
+                </div>
+                <div class="reveal delay-200 bg-lightBg rounded-[3rem] p-4 shadow-sm border border-gray-200 flex flex-col h-full">
+                    <div class="p-6"><h3 class="text-2xl font-black text-brandDark mb-2 flex items-center gap-2"><i class="fa-solid fa-location-dot text-red-500"></i> Our Location</h3></div>
+                    <div class="flex-grow rounded-3xl overflow-hidden relative min-h-[300px] w-full bg-gray-200">
+                        <a href="https://maps.app.goo.gl/Y835tFz613owLAWz8?g_st=ac" target="_blank" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/10 hover:bg-black/20 transition-all group">
+                            <div class="bg-white p-5 rounded-full shadow-2xl group-hover:scale-110 transition-transform flex items-center justify-center mb-3"><i class="fa-solid fa-location-dot text-5xl text-red-600 animate-bounce"></i></div>
+                            <span class="bg-brandDark text-white px-4 py-2 rounded-lg font-bold text-sm shadow-lg">Click to View on Map</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -325,11 +387,8 @@
     <footer class="bg-brandDark py-20 text-white relative border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16">
             <div class="reveal">
-                <div class="flex items-center gap-3 mb-8">
-                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-brandOrange font-black text-xl border border-white/20">S30</div>
-                    <h4 class="text-2xl font-black uppercase tracking-tighter">Swami Super-30</h4>
-                </div>
-                <p class="text-gray-400 leading-relaxed mb-8">Concept-based coaching for IIT-JEE, NEET & NDA in Lucknow.</p>
+                <div class="flex items-center gap-3 mb-8"><img src="https://i.ibb.co/7xzKj5J4/LOGO.jpg" alt="Swami Super-30" class="h-10 bg-white rounded-md p-1"></div>
+                <p class="text-gray-400 leading-relaxed mb-8">Concept-based coaching for IIT-JEE, NEET & NDA in Lucknow. Empowering rural talent through our Free 30 batch initiative.</p>
                 <div class="flex gap-4">
                     <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-brandOrange border border-white/10 transition-all"><i class="fab fa-facebook-f"></i></a>
                     <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-brandOrange border border-white/10 transition-all"><i class="fab fa-instagram"></i></a>
@@ -339,6 +398,7 @@
                 <h4 class="text-xl font-black mb-8 text-cyanHighlight uppercase tracking-widest">Contact Details</h4>
                 <div class="space-y-4">
                     <p class="text-sm flex items-center gap-4 text-gray-300 font-bold"><i class="fa-solid fa-phone text-brandOrange"></i> 9451942425, 7985429304</p>
+                    <p class="text-sm flex items-center gap-4 text-gray-300"><i class="fa-solid fa-envelope text-brandOrange"></i> patelservesh@gmail.com</p>
                     <p class="text-sm flex items-center gap-4 text-gray-300 italic"><i class="fa-solid fa-user text-brandOrange"></i> Sarvesh Patel (MD & CEO)</p>
                 </div>
             </div>
@@ -346,13 +406,11 @@
                 <h4 class="text-xl font-black mb-8 text-cyanHighlight uppercase tracking-widest">Our Campus</h4>
                 <div class="space-y-6 text-xs text-gray-400">
                     <p><strong>Main:</strong> Tejas Enterprises, Purseni, Mohanlalganj</p>
-                    <p><strong>Vrindavan:</strong> Sec.- 9B, Near BOB, Lucknow</p>
+                    <p><strong>Vrindavan:</strong> Sec.- 9B, Lucknow</p>
                 </div>
             </div>
         </div>
-        <div class="text-center mt-20 pt-8 border-t border-white/5">
-            <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em]">© 2026 Swami Super-30. Designed by <span class="text-brandOrange font-bold uppercase">Apex Web Studio</span></p>
-        </div>
+        <div class="text-center mt-20 pt-8 border-t border-white/5"><p class="text-[10px] text-gray-500 uppercase tracking-[0.3em]">© 2026 Swami Super-30. Designed by <span class="text-brandOrange font-bold uppercase">Apex Web Studio</span></p></div>
     </footer>
 
     <script>
@@ -361,21 +419,37 @@
             for (var i = 0; i < reveals.length; i++) {
                 var windowHeight = window.innerHeight;
                 var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 50;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
+                if (elementTop < windowHeight - 50) reveals[i].classList.add("active");
             }
         }
-        window.addEventListener("scroll", reveal);
+        window.addEventListener("scroll", function() {
+            reveal();
+            // Reset zoom on scroll
+            document.querySelectorAll('.zoomable-img').forEach(img => img.classList.remove('img-zoomed'));
+        });
         reveal();
+
+        // STICKY ZOOM LOGIC
+        document.querySelectorAll('.zoomable-img').forEach(img => {
+            img.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const wasZoomed = this.classList.contains('img-zoomed');
+                document.querySelectorAll('.zoomable-img').forEach(i => i.classList.remove('img-zoomed'));
+                if (!wasZoomed) this.classList.add('img-zoomed');
+            });
+        });
+
+        document.addEventListener('click', function() {
+            document.querySelectorAll('.zoomable-img').forEach(img => img.classList.remove('img-zoomed'));
+        });
 
         function sendToWhatsApp(event) {
             event.preventDefault();
             const name = document.getElementById('wa-name').value;
             const phone = document.getElementById('wa-phone').value;
+            const address = document.getElementById('wa-address').value;
             const course = document.getElementById('wa-course').value;
-            const message = `Hello Swami Super-30!\nI want to book a scholarship exam.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Course:* ${course}`;
+            const message = `Hello Swami Super-30!\nI want to book a scholarship exam.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Address:* ${address}\n*Course:* ${course}`;
             window.open(`https://wa.me/919451942425?text=${encodeURIComponent(message)}`, '_blank');
         }
     </script>
