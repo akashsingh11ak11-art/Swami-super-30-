@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" type="image/png" href="https://placehold.co/100x100/0A0F24/FFF?text=S30">
+    
+    <title>Swami Super-30 | Best Coaching in Lucknow</title>
+    <meta name="description" content="Join Swami Super-30 in Mohanlalganj, Lucknow for IIT-JEE, NEET, NDA & Foundation coaching. Get 90% scholarship.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Poppins"', 'sans-serif'] },
+                    colors: {
+                        brandDark: '#0A0F24',    
+                        brandCard: '#0f1629',    
+                        brandOrange: '#FF6B00',  
+                        lightBg: '#F4F7FC',      
+                        cyanHighlight: '#06B6D4',
+                    },
+                    boxShadow: {
+                        'float': '0 15px 35px -5px rgba(10, 15, 36, 0.1)',
+                        'glow': '0 10px 30px -5px rgba(255, 107, 0, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body { font-family: 'Poppins', sans-serif; background-color: #F4F7FC; max-width: 100vw; overflow-x: hidden; }
+        .glass-nav { background-color: #ffffff; border-bottom: 2px solid #f1f1f1; }
+        
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        
+        .float-anim { animation: floatY 4s ease-in-out infinite; }
+        @keyframes floatY { 0% { transform: translateY(0px); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0px); } }
+
+        .interactive-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; border: 1px solid #f3f4f6; }
+        .interactive-card:hover {
+            background-color: #0A0F24 !important;
+            border-color: #FF6B00 !important;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px -5px rgba(10, 15, 36, 0.1);
+        }
+        .interactive-card:active { transform: scale(1.05) !important; }
+        .interactive-card:hover h3, .interactive-card:hover p, .interactive-card:hover i { color: #ffffff !important; }
+
+        img { transition: transform 0.3s ease; cursor: pointer; }
+        img:active { transform: scale(1.08) !important; }
+
+        .result-box { border-radius: 20px; overflow: hidden; background: white; border: 1px solid #e5e7eb; transition: 0.4s; cursor: pointer; }
+        .result-box img { width: 100%; height: 350px; object-fit: cover; transition: 0.5s; object-position: top; }
+        .result-box:hover { border-color: #FF6B00; transform: translateY(-5px); box-shadow: 0 15px 35px -5px rgba(10, 15, 36, 0.1); }
+        .result-box:active { transform: scale(1.03); }
+    </style>
+</head>
+<body class="text-gray-800 antialiased pt-20">
+
+    <a href="https://wa.me/919451942425?text=Hello%20Swami%20Super-30,%20I%20want%20to%20know%20about%20admission." target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg z-50 hover:scale-110 transition-all duration-300 float-anim">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header class="fixed w-full top-0 z-50 glass-nav shadow-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 bg-brandDark rounded-lg flex items-center justify-center text-white font-black text-base sm:text-xl border border-brandOrange/30 shrink-0 shadow-sm">S30</div>
+            <div class="flex flex-col">
+              <h1 class="text-[14px] sm:text-xl lg:text-2xl font-black text-brandDark tracking-tighter uppercase leading-none whitespace-nowrap">SWAMI SUPER-30</h1>
+              <p class="text-[7px] sm:text-[10px] font-bold text-cyanHighlight uppercase tracking-widest mt-0.5 whitespace-nowrap">Concept-Based Learning</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 sm:gap-3">
+            <a href="tel:+919451942425" class="bg-brandDark text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-bold text-[11px] sm:text-sm hover:bg-brandOrange transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+              Call <i class="fa-solid fa-phone text-[9px] sm:text-[12px]"></i>
+            </a>
+            <button class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center bg-lightBg rounded-md text-brandDark border border-gray-200 shadow-sm">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="bg-gradient-to-b from-brandDark to-[#0F172A] py-28 text-center border-b-4 border-brandOrange relative">
+        <div class="max-w-7xl mx-auto px-4 text-white z-10 relative">
+            <div class="reveal inline-flex items-center gap-2 py-1.5 px-5 rounded-full bg-red-500/10 text-red-400 font-bold text-xs uppercase mb-8 border border-red-500/20">
+                Admission Open 2026-27 | 90% Scholarship
+            </div>
+            <h1 class="reveal delay-100 text-4xl sm:text-6xl lg:text-7xl font-black leading-tight mb-8">Sapna Hai Officer Ban'ne Ka? <br><span class="text-brandOrange">Join Swami Super-30.</span></h1>
+            <p class="reveal delay-200 text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto mb-12">IIT-JEE, NEET & NDA preparation in Lucknow with specialized Concept Coaching.</p>
+            <div class="reveal delay-300 flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#form" class="bg-brandOrange text-white px-10 py-5 rounded-2xl font-black text-lg hover:-translate-y-1 transition-all shadow-glow uppercase">Apply For Scholarship</a>
+                <a href="https://wa.me/919451942425" target="_blank" class="bg-white/10 border border-white/20 text-white px-10 py-5 rounded-2xl font-black text-lg hover:bg-white/20 transition-all flex items-center justify-center gap-2"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-brandOrange font-bold text-xs uppercase tracking-[0.2em] block mb-4">Our Social Initiative</span>
+                    <h2 class="text-3xl md:text-5xl font-black text-brandDark mb-8 leading-tight">30 Medhavi Bacchon Ko <br><span class="text-cyanHighlight">Nishulk Shiksha.</span></h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-lg">Swami Super-30 har saal 30 aise medhavi aur arthik roop se kamzor bacchon ko chunta hai jinhe IIT, NEET aur NDA ki <strong class="text-brandDark">FREE coaching</strong> pradan ki jati hai.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-lightBg rounded-xl border-l-4 border-brandOrange">
+                            <i class="fa-solid fa-graduation-cap text-brandOrange text-xl"></i>
+                            <p class="font-bold text-brandDark text-sm">Concept-Based CPCT Method Teaching</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal delay-200 relative">
+                    <img id="img-newspaper" src="https://i.ibb.co/S4cBqG1h/IMG-20260505-WA0004-1.jpg" alt="Swami Super-30 Newspaper Coverage" class="rounded-[2.5rem] shadow-float border-8 border-lightBg w-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="py-24 bg-lightBg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="reveal mb-16">
+                <span class="text-brandOrange font-bold text-xs uppercase tracking-widest block mb-2">Our Programs</span>
+                <h2 class="text-3xl md:text-5xl font-black text-brandDark">Target Your Success</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="interactive-card reveal bg-white p-10 rounded-3xl">
+                    <i class="fa-solid fa-seedling text-4xl text-cyanHighlight mb-6"></i>
+                    <h3 class="text-xl font-black text-brandDark mb-2">Foundation</h3>
+                    <p class="text-brandOrange font-bold text-xs mb-4 uppercase">Class 6th to 8th</p>
+                    <p class="text-gray-500 text-sm">Strong basics for competitive excellence.</p>
+                </div>
+                <div class="interactive-card reveal delay-100 bg-white p-10 rounded-3xl border-brandOrange">
+                    <i class="fa-solid fa-rocket text-4xl text-brandOrange mb-6"></i>
+                    <h3 class="text-xl font-black text-brandDark mb-2">Pre-Foundation</h3>
+                    <p class="text-brandOrange font-bold text-xs mb-4 uppercase">Class 9th & 10th</p>
+                    <p class="text-gray-500 text-sm">Board preparation with early JEE/NEET focus.</p>
+                </div>
+                <div class="interactive-card reveal delay-200 bg-white p-10 rounded-3xl">
+                    <i class="fa-solid fa-user-graduate text-4xl text-purple-600 mb-6"></i>
+                    <h3 class="text-xl font-black text-brandDark mb-2">Target Batch</h3>
+                    <p class="text-brandOrange font-bold text-xs mb-4 uppercase">Class 11th, 12th & Drop</p>
+                    <p class="text-gray-500 text-sm">Specialized training for IIT-JEE, NEET & NDA.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="reveal mb-16">
+                <h2 class="text-3xl md:text-5xl font-black text-brandDark">Kota Level Facilities</h2>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
+                <div class="interactive-card reveal bg-lightBg p-8 rounded-3xl text-center">
+                    <i class="fa-solid fa-laptop-code text-3xl text-cyanHighlight mb-4"></i>
+                    <h4 class="font-black text-brandDark">Smart Classes</h4>
+                </div>
+                <div class="interactive-card reveal delay-100 bg-lightBg p-8 rounded-3xl text-center">
+                    <i class="fa-solid fa-headset text-3xl text-brandOrange mb-4"></i>
+                    <h4 class="font-black text-brandDark">Doubt Desk</h4>
+                </div>
+                <div class="interactive-card reveal delay-200 bg-lightBg p-8 rounded-3xl text-center">
+                    <i class="fa-solid fa-book-open text-3xl text-purple-600 mb-4"></i>
+                    <h4 class="font-black text-brandDark">Study Material</h4>
+                </div>
+                <div class="interactive-card reveal bg-lightBg p-8 rounded-3xl text-center">
+                    <i class="fa-solid fa-file-invoice text-3xl text-red-500 mb-4"></i>
+                    <h4 class="font-black text-brandDark">Weekly Tests</h4>
+                </div>
+                <div class="interactive-card reveal delay-100 bg-lightBg p-8 rounded-3xl text-center">
+                    <i class="fa-solid fa-users text-3xl text-green-500 mb-4"></i>
+                    <h4 class="font-black text-brandDark">Small Batches</h4>
+                </div>
+                <div class="interactive-card reveal delay-200 bg-lightBg p-8 rounded-3xl text-center">
+                    <i class="fa-solid fa-user-tie text-3xl text-blue-500 mb-4"></i>
+                    <h4 class="font-black text-brandDark">Expert Faculty</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brandDark text-white relative">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="reveal mb-20">
+                <span class="text-brandOrange font-bold text-xs uppercase tracking-widest block mb-2">Our Pillars</span>
+                <h2 class="text-3xl md:text-5xl font-black">Leadership Team</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="reveal bg-brandCard p-10 rounded-[3rem] border border-white/5 group transition-all hover:border-brandOrange cursor-pointer">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-brandOrange group-hover:scale-105 transition-transform">
+                        <img id="img-teacher-1" src="https://i.ibb.co/tw1G8RcB/IMG-20260506-140239.jpg" alt="Sarvesh Patel" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-2xl font-black mb-1">Sarvesh Patel</h3>
+                    <p class="text-brandOrange font-bold text-xs uppercase tracking-widest">MD & CEO</p>
+                    <p class="text-gray-400 text-[10px] mt-2 font-bold uppercase tracking-wider">BSc Math, MBA</p>
+                </div>
+                <div class="reveal delay-100 bg-brandCard p-10 rounded-[3rem] border border-white/5 group transition-all hover:border-cyanHighlight cursor-pointer">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-cyanHighlight group-hover:scale-105 transition-transform">
+                        <img id="img-teacher-2" src="https://i.ibb.co/WWZdjBCC/IMG-20260506-140257.jpg" alt="Tejas Tech" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-2xl font-black mb-1">Tejas Tech</h3>
+                    <p class="text-cyanHighlight font-bold text-xs uppercase tracking-widest">Director</p>
+                    <p class="text-gray-400 text-[10px] mt-2 font-bold uppercase tracking-wider">& Senior Physics Faculty</p>
+                </div>
+                <div class="reveal delay-200 bg-brandCard p-10 rounded-[3rem] border border-white/5 group transition-all hover:border-purple-500 cursor-pointer">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-purple-500 group-hover:scale-105 transition-transform">
+                        <img id="img-teacher-3" src="https://i.ibb.co/67g1YLgh/IMG-20260506-140331.jpg" alt="Math Expert" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-2xl font-black mb-1">Vinay Giri</h3>
+                    <p class="text-purple-500 font-bold text-xs uppercase tracking-widest">Mathematics Expert</p>
+                    <p class="text-gray-400 text-[10px] mt-2 font-bold uppercase tracking-wider">M.Sc. (Mathematics), B.Ed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="reveal mb-20">
+                <span class="text-brandOrange font-bold text-xs uppercase tracking-widest block mb-2">Success Stories</span>
+                <h2 class="text-3xl md:text-5xl font-black text-brandDark">Our Wall of Fame</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="reveal result-box group">
+                    <img id="img-topper-1" src="https://i.ibb.co/jv1B5knS/IMG-20260504-WA0000.jpg" alt="Topper 1">
+                    <div class="p-6 text-center bg-white border-t border-gray-100">
+                        <h4 class="text-xl font-black text-brandDark">Aman Singh</h4>
+                        <p class="text-brandOrange font-bold text-[11px] mt-2 uppercase tracking-widest">IIT-JEE SELECTED</p>
+                    </div>
+                </div>
+                <div class="reveal delay-100 result-box group">
+                    <img id="img-topper-2" src="https://i.ibb.co/KxMVwbN2/IMG-20260504-WA0001.jpg" alt="Topper 2">
+                    <div class="p-6 text-center bg-white border-t border-gray-100">
+                        <h4 class="text-xl font-black text-brandDark">Priya Patel</h4>
+                        <p class="text-brandOrange font-bold text-[11px] mt-2 uppercase tracking-widest">NEET QUALIFIED</p>
+                    </div>
+                </div>
+                <div class="reveal delay-200 result-box group">
+                    <img id="img-topper-3" src="https://i.ibb.co/0VDFXZFn/IMG-20260504-WA0002.jpg" alt="Topper 3">
+                    <div class="p-6 text-center bg-white border-t border-gray-100">
+                        <h4 class="text-xl font-black text-brandDark">Rahul Verma</h4>
+                        <p class="text-brandOrange font-bold text-[11px] mt-2 uppercase tracking-widest">NDA SELECTED</p>
+                    </div>
+                </div>
+                <div class="reveal delay-300 result-box group">
+                    <img id="img-topper-4" src="https://i.ibb.co/zhHxdGdt/IMG-20260505-WA0000.jpg" alt="Topper 4">
+                    <div class="p-6 text-center bg-white border-t border-gray-100">
+                        <h4 class="text-xl font-black text-brandDark">Sneha Maurya</h4>
+                        <p class="text-brandOrange font-bold text-[11px] mt-2 uppercase tracking-widest">TOP SCORER</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-lightBg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-5xl font-black text-brandDark mb-16 reveal">Voice of Our Students</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="reveal bg-white p-10 rounded-3xl border border-gray-100 shadow-sm">
+                    <div class="flex gap-1 text-yellow-400 mb-4 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Swami Super-30 Mohanlalganj mein ek vardan ki tarah hai. Yahan ke teachers har topic ko itni bariki se samjhate hain ki competitive exams ka darr khatam ho jata hai."</p>
+                    <div class="mt-8 flex items-center justify-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brandDark text-white flex items-center justify-center font-bold">AS</div>
+                        <h4 class="font-black text-brandDark text-lg">Aryan Sharma</h4>
+                    </div>
+                </div>
+                <div class="reveal delay-100 bg-white p-10 rounded-3xl border border-gray-100 shadow-sm">
+                    <div class="flex gap-1 text-yellow-400 mb-4 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Main Super-30 batch ka hissa hoon aur mujhe yahan bilkul free education mil rahi hai. Coaching ki quality Kota level ki hai."</p>
+                    <div class="mt-8 flex items-center justify-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brandDark text-white flex items-center justify-center font-bold">PS</div>
+                        <h4 class="font-black text-brandDark text-lg">Pooja Singh</h4>
+                    </div>
+                </div>
+                <div class="reveal delay-200 bg-white p-10 rounded-3xl border border-gray-100 shadow-sm">
+                    <div class="flex gap-1 text-yellow-400 mb-4 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"IIT-JEE aur NEET ke liye Lucknow mein isse behtar environment nahi mil sakta. Batch size chota hone ki wajah se har bacche par personal attention di jati hai."</p>
+                    <div class="mt-8 flex items-center justify-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brandDark text-white flex items-center justify-center font-bold">VM</div>
+                        <h4 class="font-black text-brandDark text-lg">Vivek Maurya</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="form" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="reveal bg-brandDark p-10 sm:p-16 rounded-[4rem] shadow-glow text-white border-t-8 border-brandOrange">
+                <h3 class="text-3xl sm:text-5xl font-black mb-8 text-center">Book Your Scholarship Exam</h3>
+                <form onsubmit="sendToWhatsApp(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <input type="text" id="wa-name" class="px-6 sm:px-8 py-5 rounded-2xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-white" placeholder="Student Name" required>
+                    <input type="tel" id="wa-phone" class="px-6 sm:px-8 py-5 rounded-2xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-white" placeholder="Mobile Number" required>
+                    <select id="wa-course" class="px-6 sm:px-8 py-5 rounded-2xl bg-white/5 border border-white/20 focus:border-brandOrange outline-none font-bold text-gray-400 col-span-1 md:col-span-2 bg-brandDark">
+                        <option value="IIT-JEE / NEET Goal">IIT-JEE / NEET Goal</option>
+                        <option value="Foundation (Class 6-10)">Foundation (Class 6-10)</option>
+                        <option value="NDA / PSC Special">NDA / PSC Special</option>
+                    </select>
+                    <button type="submit" class="col-span-1 md:col-span-2 bg-brandOrange text-white font-black py-6 rounded-2xl hover:bg-orange-600 transition-all uppercase text-lg sm:text-xl shadow-lg">Send on WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brandDark py-20 text-white relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-brandOrange font-black text-xl border border-white/20">S30</div>
+                    <h4 class="text-2xl font-black uppercase tracking-tighter">Swami Super-30</h4>
+                </div>
+                <p class="text-gray-400 leading-relaxed mb-8">Concept-based coaching for IIT-JEE, NEET & NDA in Lucknow.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-brandOrange border border-white/10 transition-all"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-brandOrange border border-white/10 transition-all"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="reveal delay-100">
+                <h4 class="text-xl font-black mb-8 text-cyanHighlight uppercase tracking-widest">Contact Details</h4>
+                <div class="space-y-4">
+                    <p class="text-sm flex items-center gap-4 text-gray-300 font-bold"><i class="fa-solid fa-phone text-brandOrange"></i> 9451942425, 7985429304</p>
+                    <p class="text-sm flex items-center gap-4 text-gray-300 italic"><i class="fa-solid fa-user text-brandOrange"></i> Sarvesh Patel (MD & CEO)</p>
+                </div>
+            </div>
+            <div class="reveal delay-200">
+                <h4 class="text-xl font-black mb-8 text-cyanHighlight uppercase tracking-widest">Our Campus</h4>
+                <div class="space-y-6 text-xs text-gray-400">
+                    <p><strong>Main:</strong> Tejas Enterprises, Purseni, Mohanlalganj</p>
+                    <p><strong>Vrindavan:</strong> Sec.- 9B, Near BOB, Lucknow</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-20 pt-8 border-t border-white/5">
+            <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em]">© 2026 Swami Super-30. Designed by <span class="text-brandOrange font-bold uppercase">Apex Web Studio</span></p>
+        </div>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 50;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            const name = document.getElementById('wa-name').value;
+            const phone = document.getElementById('wa-phone').value;
+            const course = document.getElementById('wa-course').value;
+            const message = `Hello Swami Super-30!\nI want to book a scholarship exam.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Course:* ${course}`;
+            window.open(`https://wa.me/919451942425?text=${encodeURIComponent(message)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
